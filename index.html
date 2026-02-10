@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkSmart Mall Parking - Login / Signup</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+            width: 360px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .toggle {
+            text-align: center;
+            margin-top: 10px;
+            cursor: pointer;
+            color: #007bff;
+        }
+
+        #qrCode {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="authContainer">
+    <h2>ParkSmart Reservation</h2>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm">
+        <input type="text" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button onclick="loginUser()">Login</button>
+        <p class="toggle" onclick="toggleForms()">Don't have an account? Sign Up</p>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" style="display: none;">
+        <input type="text" id="signupName" placeholder="Full Name">
+        <input type="email" id="signupEmail" placeholder="Email">
+        <input type="password" id="signupPass" placeholder="Password">
+        <button onclick="signupUser()">Sign Up</button>
+        <p class="toggle" onclick="toggleForms()">Already have an account? Login</p>
+    </div>
+
+    <!-- QR CODE HOLDER -->
+    <div id="qrCode"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+<script>
+    function toggleForms() {
+        const login = document.getElementById("loginForm");
+        const signup = document.getElementById("signupForm");
+
+        login.style.display = login.style.display === "none" ? "block" : "none";
+        signup.style.display = signup.style.display === "none" ? "block" : "none";
+        document.getElementById("qrCode").innerHTML = "";
+    }
+
+    function loginUser() {
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPassword").value;
+
+        if (!email || !password) {
+            alert("Please enter both email and password.");
+            return;
+        }
+
+        // Example reserved code (replace w/ API backend real code)
+        const reservationCode = "PSM-" + Date.now();
+
+        showQRCode(reservationCode);
+    }
+
+    function signupUser() {
+        const name = document.getElementById("signupName").value;
+        const email = document.getElementById("signupEmail").value;
+        const password = document.getElementById("signupPass").value;
+
+        if (!name || !email || !password) {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        // Example reserved code
+        const reservationCode = "PSM-" + Math.floor(Math.random() * 900000 + 100000);
+
+        showQRCode(reservationCode);
+    }
+
+    function showQRCode(code) {
+        document.getElementById("authContainer").innerHTML = `
+            <h2>Your Reservation QR</h2>
+            <div id="qrDisplay"></div>
+            <p>Reservation Code: <strong>${code}</strong></p>
+        `;
+
+        // generate QR
+        new QRCode(document.getElementById("qrDisplay"), {
+            text: code,
+            width: 160,
+            height: 160
+        });
+    }
+</script>
+
+</body>
+</html>
